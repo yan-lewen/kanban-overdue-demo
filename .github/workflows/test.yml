@@ -1,0 +1,25 @@
+# 流水线说明书：每次有人推代码，GitHub 就照这个跑一遍
+# 术语叫 CI（持续集成）：代码一进仓库，机器就自动检查
+name: CI
+
+# 什么时候触发：推送任何分支、或有新 PR 时
+on:
+  push:
+  pull_request:
+
+# 具体干的事
+jobs:
+  test:
+    # 用一台崭新的 Ubuntu 虚拟机（GitHub 免费提供，跑完就销毁）
+    runs-on: ubuntu-latest
+    steps:
+      # 第 1 步：把仓库代码下载到虚拟机上
+      - uses: actions/checkout@v4
+
+      # 第 2 步：装好 Node.js 环境（跟咱们本地一样是跑 JS 的引擎）
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # 第 3 步：跑那 6 条自动化测试（npm test 在 package.json 里定义过）
+      - run: npm test
