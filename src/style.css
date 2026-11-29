@@ -56,6 +56,23 @@ body {
   box-shadow: 0 1px 3px rgba(31, 35, 41, 0.08);
 }
 
+.card--overdue {
+  padding-right: 80px;
+}
+
+.card-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #f54a45;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
 .card-head {
   display: flex;
   flex-direction: column;
