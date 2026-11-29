@@ -1,6 +1,6 @@
 // 算这张卡逾期了几天；没逾期返回 0
 export function calcOverdueDays(card, today = new Date()) {
-  const FINISHED = '完成';
+  const FINISHED = '已完成';
 
   if (!card.due || card.status === FINISHED) return 0;
 
