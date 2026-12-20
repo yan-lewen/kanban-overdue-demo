@@ -1,0 +1,29 @@
+# 发版流水线说明书：只有代码正式进了 main（主干）才跑这条
+# 术语叫 CD（持续部署）：检查通过后，机器自动把网页发布上线
+name: release
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    name: 测试通过后发布上线
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - uses: actions/deploy-pages@v4
